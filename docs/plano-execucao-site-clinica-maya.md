@@ -1,7 +1,16 @@
 # Plano de execução — site Clínica Maya
 
-**v1.9 · 23/11/2026** (v1.8 a v1.0 anteriores) · checklist executável · repo: `github.com/Gattiboni/clinica_maya_site`
+**v1.10 · 30/11/2026** (v1.9 a v1.0 anteriores) · checklist executável · repo: `github.com/Gattiboni/clinica_maya_site`
 Responsável entre parênteses: (Alan) (Claude) (Codinho) (Amanda) (Cliente). `[x]` = concluído. Este arquivo é o estado do projeto; quem abrir sabe em que pé estamos.
+
+## Changelog v1.10
+
+- **Revisão 4 da cliente commitada (v0.7.2):** página da Dra. Mayara encurtada com lista, frase de Emagrecimento, grafismo em 0.10 no celular (token próprio), duas fotos do Espaço trocadas. Copy v1.4.3. Commit do Alan direto na `main`, regra normal.
+- **Artigos do blog não serão divididos** (Decisão 017).
+- **Fase 7 começou em 30/11:** o Alan informou o pagamento do Vercel; o site voltou a responder depois da pausa de 29/11. O plano Pro ainda precisa ser conferido na tela de Billing do time (os conectores não mostram), por isso o item segue aberto. Domínio ainda não adicionado ao projeto; DNS segue no Wix.
+- **Correção ao item de DNS da Fase 7:** usar os valores que a tela de Domains da Vercel mostrar para este projeto no momento da troca (em 30/11 a Vercel recomendava registros próprios do projeto, diferentes do `cname.vercel-dns.com` genérico, que segue aceito).
+- **Fila, nesta ordem:** domínio na Vercel e DNS no Wix · **config de varredura própria para o blog** e upgrade do Next (os dois antes de tirar o `noindex`) · `noindex` fora · Lighthouse mobile e iOS Safari · foto do hero da Home · Lote 3b.
+- **Tarefas extras do Alan, sem prazo:** as mesmas da v1.9 (dinâmica do grafo; limpeza de `Downloads`).
 
 ## Changelog v1.9
 

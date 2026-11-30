@@ -204,3 +204,15 @@ Uma decisão por regra de arquitetura ou contrato. Numeração contínua.
 **Alternativas descartadas.** Remover as regras de `proibidos` (a liberação foi pontual; o próximo texto institucional passaria sem ninguém decidir); manter o filtro do Claude contra a decisão da gestora (não é papel do Claude vetar o que quem responde pela conta aprovou; o papel é apontar e registrar); cortar dos artigos os trechos com kg e percentuais (são dado de estudo com fonte, e a gestora liberou); uma varredura única para site e blog (ou trava o blog ou afrouxa o site).
 
 ---
+
+## Decisão 017 — Artigos do blog não são divididos: o artigo longo é ativo de busca e autoridade, não leitura de ponta a ponta
+
+**Data:** 2026-11-30 · **Owner:** Alan
+
+**Contexto.** Na Revisão 4 (29/11) a gestora observou que os três artigos publicados estão extensos e sugeriu dividir. Os três foram escritos como peça única por tema, assinados pela Dra. Mayara, com referências e ficha SEO própria (v0.7.0). O blog está no ar há uma semana, ainda com `noindex`, sem nenhuma medição de leitura ou de busca.
+
+**Decisão.** (1) **Os artigos ficam inteiros:** o papel deles é busca, presença e autoridade digital da clínica e da médica; quase ninguém lê um artigo do começo ao fim, e o texto completo por tema é o que responde à busca. (2) **Não é regra de tamanho para o blog:** vale para os três publicados e como padrão dos próximos; artigo curto continua permitido quando o tema for curto. (3) **Registrado na copy** (v1.4.3, seção Blog), para a observação não voltar como pendência a cada revisão. (4) Nenhuma mudança de código, schema ou conteúdo no Sanity.
+
+**Alternativas descartadas.** Dividir cada artigo em dois ou três posts (multiplica slugs e fichas SEO, dilui o tema por página e pede links entre as partes; sem dado que mostre ganho); resumo no topo com o texto completo abaixo (mexe em conteúdo assinado pela médica sem pedido dela). Reavaliar com dado: depois do `noindex` fora, se a medição mostrar abandono no início dos artigos ou a busca pedir páginas mais específicas.
+
+---

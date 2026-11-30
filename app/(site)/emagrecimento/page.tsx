@@ -12,7 +12,7 @@ import { QuemFazParte } from "@/components/emagrecimento/QuemFazParte";
 export const metadata: Metadata = {
   title: "Emagrecimento saudável",
   description:
-    "Acompanhamento médico e nutricional, com apoio emocional quando fizer sentido. A porta de entrada é a consulta com a Dra. Mayara.",
+    "Acompanhamento médico, com nutrição e apoio emocional quando fizer sentido. A porta de entrada é a consulta com a Dra. Mayara.",
 };
 
 export default function Emagrecimento() {

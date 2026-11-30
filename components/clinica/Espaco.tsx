@@ -26,6 +26,10 @@ const CLASSES_MASCARA = `${MOV.mascara} ${MOV.maskCima} ${MOV.hoverZoom} rounded
  * e a do consultório médico (mesa com computador) passa a `espaco-5.jpg`;
  * recepção e fachada continuam. Mesma grade.
  *
+ * Revisão 4 (copy v1.4.3, print da gestora): `espaco-5.jpg` e `espaco-4.jpg`
+ * trocam de célula (grande à esquerda ↔ pequena da direita). Cada foto leva
+ * o próprio `alt` e o próprio `object-position`; `sizes` e layout ficam na célula.
+ *
  * Fase 4: cada foto fica numa máscara (a célula da grade) que abre de baixo
  * para cima em sequência de 80ms; hover: zoom 1,04 dentro da máscara.
  */
@@ -46,10 +50,10 @@ export function Espaco() {
           className={`${CLASSES_MASCARA} col-span-2 aspect-[16/10] lg:col-span-1 lg:row-span-2 lg:aspect-auto`}
         >
           <Image
-            src={espaco4}
-            alt="Sala de atendimento da Clínica Maya, com sofá e poltrona"
+            src={espaco5}
+            alt="Sala de atendimento da Clínica Maya, com mesa e poltronas"
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className={`${CLASSES_FOTO} object-[50%_60%]`}
+            className={`${CLASSES_FOTO} object-[55%_50%]`}
           />
         </div>
         <div className={`${CLASSES_MASCARA} aspect-square lg:aspect-[300/260]`}>
@@ -62,10 +66,10 @@ export function Espaco() {
         </div>
         <div className={`${CLASSES_MASCARA} aspect-square lg:aspect-[300/260]`}>
           <Image
-            src={espaco5}
-            alt="Sala de atendimento da Clínica Maya, com mesa e poltronas"
+            src={espaco4}
+            alt="Sala de atendimento da Clínica Maya, com sofá e poltrona"
             sizes="(min-width: 1024px) 25vw, 50vw"
-            className={`${CLASSES_FOTO} object-[55%_50%]`}
+            className={`${CLASSES_FOTO} object-[50%_60%]`}
           />
         </div>
         <div className={`${CLASSES_MASCARA} col-span-2 aspect-[16/10] lg:aspect-[31/13]`}>

@@ -2,6 +2,41 @@
 
 Formato: versão acima da anterior. Versões antes de v1.0.0 são fundação e desenvolvimento, sem site no ar.
 
+## v0.7.2 — 2026-11-30
+
+### Revisão 4 da cliente: página da Dra. Mayara encurtada, frase de Emagrecimento, grafismo mais leve no celular, duas fotos do Espaço trocadas
+
+Fecha o documento da gestora de 29/11 ("Revisão site - 3", a quarta rodada), sobre a v0.7.1 em produção. Quatro dos cinco itens entram; o quinto (artigos extensos) é decisão de não mexer, registrada na Decisão 017. Duas instruções ao Codinho na mesma rodada, um commit só, do Alan direto na `main`. Zero dependência nova, zero componente novo. Copy v1.4.2 → v1.4.3.
+
+### Alterado
+- **`/dra-mayara-brasil` com o texto novo da gestora, literal** (`components/dra-mayara/conteudo.ts`): "O que atendo" passa a um parágrafo e diz "mulheres e homens" (sem faixa etária; o card da Equipe segue "Atende adultos"); "Como é a primeira consulta" cai de quatro para dois parágrafos; "Por que escolhi essa área" de dois para um. Formação, frase em destaque e chamada final não mudaram. "1h30" continua só nesta página.
+- **"O que não faço e não prometo" vira parágrafo + lista de quatro itens.** `BlocoProsa` ganhou `itens?: readonly string[]` e `SecaoProsa` renderiza um `<ul>` depois dos parágrafos, com o marcador de `OQueFazParte`, alinhado à esquerda também no celular. A lista encosta no parágrafo que a introduz (`-mt-3`, 8 px no lugar de 20) e os itens vão em `text-lead`, para ler como uma frase só (escolha do Codinho, conferida pelo Alan). As duas frases em `permitidos` da varredura continuam inteiras no texto novo; `scripts/varredura.config.json` não mudou.
+- **`/emagrecimento`:** lead de "Quem pode fazer parte do seu plano" passa a "O acompanhamento pode ser médico e nutricional. A psicologia entra quando fizer sentido para você." e a `description` da metadata acompanha. Motivo da gestora: o texto anterior dava a entender que médico e nutricional vêm sempre juntos. Eram as duas únicas ocorrências de "médico e nutricional" em `app/`, `components/` e `lib/`.
+- **Grafismo mais leve no celular:** token novo `--mov-grafismo-opacidade-m: 0.1` em `app/globals.css`, ao lado do `--mov-grafismo-opacidade` (0.17). Abaixo de 64rem (`lg`, o mesmo corte de `alturaMobile`) a `.camada-grafismo` usa o `-m`; de `lg` para cima, o de sempre. Pulso, multiplicador por página e confinamento não mudaram (Decisão 015, item 5: afinar é mudar um número). **TRAP:** o multiplicador por página continua valendo, então no celular a Dra. Mayara fica em 0.09, o 404 em 0.08 e o post em 0.07.
+- **`components/clinica/Espaco.tsx`:** `espaco-5.jpg` (sala com mesa e poltronas) vai para a célula grande da esquerda e `espaco-4.jpg` (sala com sofá) para a pequena da direita, conforme print marcado pela gestora em 30/11. Cada foto levou o próprio `alt` e o próprio `object-position` (55% 50% e 50% 60%); `sizes` e layout ficaram na célula. Grade, xícara e fachada iguais.
+
+### Validação (β)
+- **Codinho, local:** build sem env, lint, format:check e `test:varredura` verdes nas duas instruções; varredura de 141 arquivos, 0 ocorrências. Opacidade efetiva do grafismo medida nas 11 páginas: 0.10 a 360, 375 e 1023 px e 0.17 a 1024 e 1440 px (com os multiplicadores acima). Sem rolagem horizontal em 360 px. `/dra-mayara-brasil`: um H1, `<ul>` com 4 `<li>`, textos literais no DOM.
+- **Claude, no Chrome do Alan (local, 1689 px):** `/dra-mayara-brasil` com um H1, seis H2 na ordem da copy e os quatro itens da lista; `/clinica` com as fotos na ordem `espaco-5`, `clinica-2`, `espaco-4`, `clinica-1` e os `alt` certos; grafismo em 0.17. **O celular não foi visto pelo Claude** (a janela não reduziu); abaixo de `lg` vale a medição do Codinho e a conferência do Alan.
+- **Revisão visual do Alan** no navegador, local.
+- **Erro da instrução, pego pelo Codinho:** o complemento das fotos chamava a `espaco-5` de "recepção". Não é; a foto mostra a sala com mesa e poltronas. O `alt` do site já estava certo (seguiu o repo); a frase da copy foi corrigida antes do commit.
+
+### Pendências reconhecidas
+- **`espaco-4` a 375 px:** o braço direito do sofá encosta na borda da célula quadrada. Legível; ajustar o `object-position` só se a gestora apontar.
+- **Opacidade do celular é palpite calibrável:** a gestora disse "muito marcado ainda" e a diferença de 0.17 para 0.10 é sutil a olho. Se voltar, o ajuste é o token.
+- **Varredura sobre o build com env: 40 ocorrências** nos três artigos do Sanity (caneta 27, comer emocional 7, efeito sanfona 6), nenhuma no código. Mesma pendência da v0.7.1; a config própria do blog entra antes de tirar o `noindex`.
+- **Next com alerta de vulnerabilidade:** o `SecurityFatalError` bloqueou a primeira tentativa dos três builds desta rodada (Next 16.4.3); mesma pendência da v0.7.0. Upgrade em rodada própria.
+- **Aviso do editor em `Espaco.tsx`** sobre forma canônica de classes (`aspect-[16/10]` e afins): já existia, ficou como está.
+- **Grafo (`graphify-out/`) não atualizado,** por decisão do Alan, como nas duas releases anteriores.
+- Demais pendências da v0.7.0 seguem vivas (foto do hero, Lighthouse, iOS Safari, anchor positioning em Firefox, webhook de revalidação).
+
+### Decisões relacionadas
+- Decisão 017 — Artigos do blog não são divididos.
+- Decisão 015 — Grafismo só na abertura (esta release afina a intensidade no celular pelo item 5).
+- Decisão 016 — público da Dra. sem faixa etária (item 5) e exceções por frase exata (item 2), ambos preservados.
+
+---
+
 ## v0.7.1 — 2026-11-23
 
 ### Grafismo 5 fora das aberturas: Equipe, post, Atendimento on-line e 404 passam ao grafismo 3

@@ -1,6 +1,6 @@
-# Copy do site: Clínica Maya · v1.4.2 (Lotes 1, 2, 3a, Revisão v2, pop-ups da Equipe e Revisão v3)
+# Copy do site: Clínica Maya · v1.4.3 (Lotes 1, 2, 3a, Revisão v2, pop-ups da Equipe, Revisão v3 e Revisão 4)
 
-**19/11/2026** (v1.4.2: Revisão v3, lote C (formação da Beatriz, grafismo fora do rodapé e do hover); v1.4.1: Revisão v3, lote B (grafismos só na abertura, Dra. Mayara reescrita, FAQ); v1.4.0: Revisão v3 da gestora, lote A; v1.3.2: pop-up da Talita Porto, a partir do documento dela de 16/10; v1.3.1: pop-ups da Equipe; v1.3: Revisão v2 da gestora e da cliente, seção final deste arquivo, que **prevalece** sobre as seções anteriores onde houver conflito; v1.2: Atendimento on-line, Blog, Contato, 404 e Política de privacidade; v1.1.1: atributos visuais do Lote 2 alinhados ao mock após o relatório do Codinho: grafismos, fundos, fotos e itálicos; v1.1: Equipe, Método, Emagrecimento e Dra. Mayara; v1.0.1: correções após o relatório do Codinho; itálicos, grafismos e fundos de A Clínica alinhados ao mock). Fonte única da copy institucional que vai para os `.tsx` (Decisão 005, item 2). Origem: mock v3.1 aprovado em 29/10 (`Clinica Maya - Site Completo v20261014.html`; páginas desempacotadas em `mock-v3.1-*.html` na raiz, gitignored) e esqueleto v3. O Codinho transcreve **literal**; correção de texto é edição aqui primeiro, depois no código.
+**30/11/2026** (v1.4.3: Revisão 4 da gestora (página da Dra. Mayara encurtada, frase de Emagrecimento, grafismo mais leve no celular, ordem das fotos do Espaço); v1.4.2: Revisão v3, lote C (formação da Beatriz, grafismo fora do rodapé e do hover); v1.4.1: Revisão v3, lote B (grafismos só na abertura, Dra. Mayara reescrita, FAQ); v1.4.0: Revisão v3 da gestora, lote A; v1.3.2: pop-up da Talita Porto, a partir do documento dela de 16/10; v1.3.1: pop-ups da Equipe; v1.3: Revisão v2 da gestora e da cliente, seção final deste arquivo, que **prevalece** sobre as seções anteriores onde houver conflito; v1.2: Atendimento on-line, Blog, Contato, 404 e Política de privacidade; v1.1.1: atributos visuais do Lote 2 alinhados ao mock após o relatório do Codinho: grafismos, fundos, fotos e itálicos; v1.1: Equipe, Método, Emagrecimento e Dra. Mayara; v1.0.1: correções após o relatório do Codinho; itálicos, grafismos e fundos de A Clínica alinhados ao mock). Fonte única da copy institucional que vai para os `.tsx` (Decisão 005, item 2). Origem: mock v3.1 aprovado em 29/10 (`Clinica Maya - Site Completo v20261014.html`; páginas desempacotadas em `mock-v3.1-*.html` na raiz, gitignored) e esqueleto v3. O Codinho transcreve **literal**; correção de texto é edição aqui primeiro, depois no código.
 
 Convenções: `[PENDÊNCIA: ...]` é nota para humanos e **nunca vai para o código**. Itálico marcado com `*palavra*` é ênfase do mock e vai para o código. Links de texto terminam com seta "→" decorativa (`aria-hidden`), como no mock; botões não têm seta. Travessão não existe no site (varredura); use vírgula, dois-pontos ou ponto. Tom feminino para a paciente ("acompanhada"), neutro para a equipe.
 
@@ -794,3 +794,51 @@ Decisão da gestora em 19/11: a formação da Beatriz pode citar a técnica. Res
 ## Global
 
 - **Grafismos:** a regra do lote B vale sem exceção. Saem o grafismo do rodapé e os fragmentos de grafismo que acendiam no hover dos cards (Áreas, Manifesto, Diferenciais, Quem faz parte). O hover dos cards continua existindo, sem a arte.
+
+---
+
+# Revisão 4 (30/11/2026): deltas que prevalecem sobre as seções acima
+
+Fonte: documento da gestora de 29/11 ("Revisão site - 3"), com o texto da página da Dra. Mayara para entrar "exatamente como está".
+
+## Global
+
+- **Público da Dra. Mayara:** continua sem faixa etária em todo o site. A página dela passa a dizer "mulheres e homens"; o card da Equipe segue "Atende adultos".
+- **Grafismos:** no celular, a opacidade-base é menor que no desktop (pedido da gestora: "muito marcado ainda").
+
+## Dra. Mayara (substitui os quatro blocos de prosa da Revisão v3, lote B)
+
+Abertura, Formação, frase em destaque e Chamada final não mudam.
+
+### O que atendo e para quem
+Atendo mulheres e homens com sobrepeso ou obesidade que desejam emagrecer. Cuido também de quem convive com compulsão alimentar, ansiedade e outras doenças que acompanham o excesso de peso.
+
+### Como é a primeira consulta
+- Parágrafo 1: A consulta dura cerca de 1h30. Começo conhecendo sua história com o peso, sua rotina, alimentação, hábitos, doenças, medicamentos e queixas atuais. Depois faço um exame físico completo com avaliação da composição corporal (bioimpedância).
+- Parágrafo 2: Explico cada resultado da bioimpedância e alinhamos juntos os objetivos e o plano de tratamento. No final, apresento o programa de acompanhamento mais adequado para você. No programa, você conta com benefícios exclusivos do Método Maya.
+
+### O que não faço e não prometo
+- Parágrafo: Não prometo resultado garantido nem emagrecimento milagroso, e não trabalho com dietas muito restritivas. Meu acompanhamento não é para quem quer:
+- Lista (4 itens, com a pontuação abaixo):
+  - apenas acesso à medicação;
+  - usar canetas de origem duvidosa;
+  - emagrecer rápido ou só por estética;
+  - reposição hormonal para performance.
+
+### Por que escolhi essa área
+Parágrafo único: Tudo começou no consultório, tratando mulheres com ansiedade. Muitas delas tinham comer emocional e excesso de peso. Fui estudar obesidade e me apaixonei. Para mim, cuidar de alguém é ser instrumento de Deus na vida dessa pessoa. Ajudar alguém a transformar a própria vida por meio do emagrecimento me traz uma satisfação enorme.
+
+## Emagrecimento
+
+- **Quem pode fazer parte do seu plano, lead:** O acompanhamento pode ser médico e nutricional. A psicologia entra quando fizer sentido para você.
+- **Metadata, descrição da página:** Acompanhamento médico, com nutrição e apoio emocional quando fizer sentido. A porta de entrada é a consulta com a Dra. Mayara.
+
+Motivo (gestora): o texto anterior dava a impressão de que o acompanhamento é sempre médico e nutricional juntos; a pessoa pode fazer só o médico, com ou sem nutrição, com ou sem psicologia.
+
+## Blog
+
+- **Os artigos não serão divididos** (decisão do Alan, 30/11, sobre a observação da gestora de que estão extensos): o artigo longo cumpre papel de busca, presença e autoridade digital.
+
+## Clínica
+
+- **O nosso espaço, ordem das fotos** (print marcado pela gestora, 30/11): a foto da sala com mesa e poltronas (`espaco-5`) vai para a posição grande da esquerda e a da sala com sofá (`espaco-4`) para a pequena da direita. Xícara e fachada não mudam.

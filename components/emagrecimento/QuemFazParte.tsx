@@ -16,7 +16,7 @@ export function QuemFazParte() {
       <div className="mx-auto mb-11 w-fit lg:mx-0">
         <CabecalhoSecao
           titulo="Quem pode fazer parte do seu plano"
-          lead="O acompanhamento é médico e nutricional. A psicologia entra quando faz sentido para você e para a equipe."
+          lead="O acompanhamento pode ser médico e nutricional. A psicologia entra quando fizer sentido para você."
           className={MOV.reveal}
         />
       </div>

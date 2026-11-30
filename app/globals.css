@@ -191,6 +191,9 @@
      (metade da camada global da Revisão v2, que era 0.34) e o pulso, por tempo: a opacidade vai
      da base cheia até `pulso-min` × base e volta, num ciclo de ida e volta suave. */
   --mov-grafismo-opacidade: 0.17;
+  /* Abaixo de `lg` (mesmo corte de `--gg-altura-m`), opacidade-base mais leve no celular
+     (Revisão 4); de `lg` para cima vale `--mov-grafismo-opacidade`. */
+  --mov-grafismo-opacidade-m: 0.1;
   --mov-grafismo-pulso-min: 0.7;
   --mov-grafismo-pulso-ciclo: 7s;
 
@@ -383,7 +386,13 @@ body > main > section:first-of-type + * {
   left: 0;
   overflow: clip;
   mix-blend-mode: multiply;
-  opacity: var(--mov-grafismo-opacidade);
+  opacity: var(--mov-grafismo-opacidade-m);
+}
+
+@media (min-width: 64rem) {
+  .camada-grafismo {
+    opacity: var(--mov-grafismo-opacidade);
+  }
 }
 
 @supports not (anchor-name: --depois-abertura) {

@@ -1,17 +1,19 @@
 /**
- * Textos da página da Dra. Mayara (copy v1.4.1, "Dra. Mayara" da Revisão v3, lote B), em
- * primeira pessoa, da própria Dra., na ordem da página. Cada parágrafo é uma string numa
- * linha só: as exceções da varredura (`permitidos`) casam por frase exata dentro da linha.
+ * Textos da página da Dra. Mayara (copy v1.4.3, "Dra. Mayara" da Revisão 4), em primeira
+ * pessoa, da própria Dra., na ordem da página. Cada parágrafo e cada item de lista é uma string
+ * numa linha só: as exceções da varredura (`permitidos`) casam por frase exata dentro da linha.
  */
 export type BlocoProsa = {
   titulo: string;
   paragrafos: readonly string[];
+  /** Lista com marcador depois dos parágrafos; o último parágrafo a introduz (termina em dois-pontos). */
+  itens?: readonly string[];
 };
 
 export const O_QUE_ATENDO: BlocoProsa = {
   titulo: "O que atendo e para quem",
   paragrafos: [
-    "Atendo adultos que desejam emagrecer, com sobrepeso ou obesidade. Cuido também de quem convive com compulsão alimentar, ansiedade e outras doenças que vêm junto com o excesso de peso ou são causadas por ele. Muitos chegam depois de já terem tentado emagrecer várias vezes e buscam um acompanhamento médico para emagrecer e manter o peso. Atendo presencialmente em Antônio Carlos/SC e on-line.",
+    "Atendo mulheres e homens com sobrepeso ou obesidade que desejam emagrecer. Cuido também de quem convive com compulsão alimentar, ansiedade e outras doenças que acompanham o excesso de peso.",
   ],
 };
 
@@ -19,25 +21,28 @@ export const O_QUE_ATENDO: BlocoProsa = {
 export const PRIMEIRA_CONSULTA: BlocoProsa = {
   titulo: "Como é a primeira consulta",
   paragrafos: [
-    "A primeira consulta dura cerca de 1h30. Começo conhecendo você: sua história com o peso, o que te motiva a emagrecer, sua alimentação, sua rotina, seus hábitos, suas doenças, os medicamentos e suplementos que usa e suas queixas de hoje. Depois faço um exame físico completo, com peso, medidas, bioimpedância, pressão arterial e avaliação das pernas e da circulação.",
-    "Em seguida, explico cada resultado da bioimpedância e já vamos alinhando juntos os objetivos. Com um cafezinho especial, conversamos sobre o plano de tratamento: explico as opções indicadas para você e decidimos juntos. Tiro todas as dúvidas e, se o tratamento incluir as canetas, ensino a usar e envio um vídeo explicativo depois.",
-    "No final, apresento o programa de acompanhamento que mais combina com os seus objetivos. Quem entra em um programa tem um WhatsApp exclusivo comigo: recebe as informações do programa, me envia o peso toda semana e conta com meu suporte para dúvidas e receitas durante todo o acompanhamento.",
-    "Meus pacientes saem motivados a mudar seus hábitos e confiantes de que estão fazendo o melhor pela sua saúde.",
+    "A consulta dura cerca de 1h30. Começo conhecendo sua história com o peso, sua rotina, alimentação, hábitos, doenças, medicamentos e queixas atuais. Depois faço um exame físico completo com avaliação da composição corporal (bioimpedância).",
+    "Explico cada resultado da bioimpedância e alinhamos juntos os objetivos e o plano de tratamento. No final, apresento o programa de acompanhamento mais adequado para você. No programa, você conta com benefícios exclusivos do Método Maya.",
   ],
 };
 
 export const NAO_PROMETO: BlocoProsa = {
   titulo: "O que não faço e não prometo",
   paragrafos: [
-    "Não prometo resultado garantido nem emagrecimento milagroso, e não trabalho com dietas restritivas. Meu acompanhamento não é para quem busca só acesso à medicação, usa canetas de origem duvidosa (importadas ou manipuladas), quer emagrecer rápido ou só por estética, ou procura reposição hormonal para performance.",
+    "Não prometo resultado garantido nem emagrecimento milagroso, e não trabalho com dietas muito restritivas. Meu acompanhamento não é para quem quer:",
+  ],
+  itens: [
+    "apenas acesso à medicação;",
+    "usar canetas de origem duvidosa;",
+    "emagrecer rápido ou só por estética;",
+    "reposição hormonal para performance.",
   ],
 };
 
 export const POR_QUE: BlocoProsa = {
   titulo: "Por que escolhi essa área",
   paragrafos: [
-    "Foi tratando mulheres com ansiedade no consultório. Muitas tinham, como consequência, o comer emocional e o excesso de peso. Comecei a me interessar, fui estudar obesidade e me apaixonei.",
-    "Eu acredito que cuidar de alguém é ser instrumento de Deus na vida dessa pessoa. Poder ajudá-la a transformar a sua vida por meio do emagrecimento é uma satisfação enorme.",
+    "Tudo começou no consultório, tratando mulheres com ansiedade. Muitas delas tinham comer emocional e excesso de peso. Fui estudar obesidade e me apaixonei. Para mim, cuidar de alguém é ser instrumento de Deus na vida dessa pessoa. Ajudar alguém a transformar a própria vida por meio do emagrecimento me traz uma satisfação enorme.",
   ],
 };
 

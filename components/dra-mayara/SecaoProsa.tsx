@@ -9,7 +9,8 @@ type SecaoProsaProps = {
 
 /**
  * Seção de prosa da página da Dra. Mayara (Revisão v3, lote B): título e parágrafos com
- * `reveal`, na largura de prosa longa; o primeiro parágrafo em `lead`, os demais em corpo.
+ * `reveal`, na largura de prosa longa; o primeiro parágrafo em `lead`, os demais em corpo;
+ * lista opcional (`itens`, Revisão 4) depois dos parágrafos.
  * Página de confiança, não de espetáculo. Mesmo padrão das seções que substitui (Sobre, Como
  * é a consulta).
  */
@@ -28,6 +29,23 @@ export function SecaoProsa({ bloco, fundo }: SecaoProsaProps) {
             {paragrafo}
           </p>
         ))}
+        {bloco.itens && (
+          // Lista com marcador no padrão de `OQueFazParte` (fundo claro). Alinhada à esquerda
+          // também no mobile (lista centralizada lê mal, como em `Metodo`), com o bloco centrado
+          // pelo `items-center` do pai. `-mt-3` encosta no parágrafo que a introduz (gap 20 → 8px):
+          // parágrafo e lista leem como uma frase só.
+          <ul className="-mt-3 flex max-w-prosa flex-col gap-2 text-left">
+            {bloco.itens.map((item) => (
+              <li key={item} className="flex items-start gap-3.5">
+                <span
+                  aria-hidden="true"
+                  className="mt-2.5 size-2.5 shrink-0 rounded-full bg-marrom"
+                />
+                <span className="text-lead">{item}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </Secao>
   );
