@@ -2,6 +2,33 @@
 
 Formato: versão acima da anterior. Versões antes de v1.0.0 são fundação e desenvolvimento, sem site no ar.
 
+## v0.7.3 — 2026-11-30
+
+### Next 16.4.3 → 16.4.6: o alerta de vulnerabilidade sai e o build volta a passar de primeira
+
+Fecha a pendência aberta na v0.7.0 e repetida em todas as rodadas: o primeiro `next build` de cada sessão parava com `SecurityFatalError`. Patch dentro da mesma 16.4, sem codemod, sem mudança de código nem de config. Só `package.json` e `package-lock.json`.
+
+### Alterado
+- **`next` e `eslint-config-next` de 16.4.3 para 16.4.6,** fixados sem `^` como antes. No lockfile mudaram 12 entradas, todas da família do Next (`@next/env`, `@next/eslint-plugin-next` e os oito `@next/swc-*`). React, `sanity`, `next-sanity` e o resto iguais. Alvo confirmado por duas vias: o próprio `next dev` ofereceu 16.4.3 → 16.4.6 e `getUpgradeAssessment("16.4.3", "security")` devolveu `targetVersion: "16.4.6"`.
+- **Avisos fechados** (`npm audit`, faixa afetada `>=16.0.0 <=16.4.4`): GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385, GHSA-rhh4-g77r-r9qj, GHSA-vvgp-ww4w-46vf.
+- **Por que o build só passava na segunda tentativa** (achado do Codinho): o Next grava em `.next/cache/` um recibo de nova tentativa que vale 5 minutos; apagar `.next` trazia o bloqueio de volta.
+- **O "Upgrade now" do `next dev` não instala nada:** gera um prompt para agente de código, que pede worktree, commit, PR em rascunho, `experimental.agentUpgrade: "security"` no config e um comando de telemetria com `next@canary`. Desta rodada valeu só o núcleo (instalar a versão exata); o resto contraria as dinâmicas do plano e ficou fora. **TRAP:** não passar esse prompt cru a um agente neste repo.
+- **`experimental.agentUpgrade` não foi posto no config:** o padrão da 16.4.6 já é `"security"` (`dist/server/config-shared.js`), então o lembrete de segurança continua ligado sem escrever nada. A opção só controla lembretes; não atualiza o app sozinha.
+
+### Validação (β)
+- **Codinho, local:** com `.next` apagado, build sem env 2 de 2 e com env 2 de 2 com exit 0 na primeira tentativa, sem linha de segurança; log do build sem env idêntico ao da 16.4.3 fora o número da versão. `npx next --version` = v16.4.6. Lint e format:check limpos; varredura sem env com 141 arquivos e 0 ocorrências; `test:varredura` nas duas etapas. `next dev` sobe sem aviso e sem oferta de upgrade; Home 200, console limpo.
+- **Tela:** método da v0.7.1 (11 páginas × 375 e 1440 px, movimento reduzido, recorte da abertura e posição do texto, tolerância zero): idêntico nas 22 combinações. **TRAP de método:** captura de página inteira não serve para tolerância zero neste projeto; duas passadas da própria `main` divergem entre si (variação do Chrome), e as diferenças mudam de lugar a cada passada.
+- **Claude, no disco do Alan:** `git status` com só os dois arquivos; `package.json` com as duas linhas em 16.4.6; `npx next --version` = v16.4.6.
+
+### Pendências reconhecidas
+- **`npm audit --omit=dev`: 22 restantes** (19 moderadas, 3 altas; eram 23), todas por dentro do `sanity`: `js-yaml`, `smol-toml` e `undici` (altas), `@sanity/cli`, `@vercel/frameworks`, `@oclif/*` e outras. O conserto do npm é `--force` com troca de major do `sanity`. Rodada própria, que começa por verificar quais desses pacotes chegam ao que é servido ao visitante e quais ficam só na ferramenta do Studio (hipótese do Claude, não conferida).
+- **Peer dependency do React:** `@portabletext/editor@8.2.9` (dentro do `sanity@6.21.0`) pede `react@^19.3.1` e o projeto fixa 19.3.0. Aviso anterior ao upgrade; o install passa. Entra na mesma rodada do Sanity ou numa subida do React para 19.3.1.
+- **Varredura sobre o build com env: 40 ocorrências** nos três artigos do Sanity, nenhuma no código. Mesma pendência da v0.7.1; é o que falta antes de tirar o `noindex`.
+- **Grafo (`graphify-out/`) não atualizado,** por decisão do Alan.
+- Demais pendências da v0.7.2 seguem vivas.
+
+---
+
 ## v0.7.2 — 2026-11-30
 
 ### Revisão 4 da cliente: página da Dra. Mayara encurtada, frase de Emagrecimento, grafismo mais leve no celular, duas fotos do Espaço trocadas

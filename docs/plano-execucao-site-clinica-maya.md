@@ -9,7 +9,10 @@ Responsável entre parênteses: (Alan) (Claude) (Codinho) (Amanda) (Cliente). `[
 - **Artigos do blog não serão divididos** (Decisão 017).
 - **Fase 7 começou em 30/11:** o Alan informou o pagamento do Vercel; o site voltou a responder depois da pausa de 29/11. O plano Pro ainda precisa ser conferido na tela de Billing do time (os conectores não mostram), por isso o item segue aberto. Domínio ainda não adicionado ao projeto; DNS segue no Wix.
 - **Correção ao item de DNS da Fase 7:** usar os valores que a tela de Domains da Vercel mostrar para este projeto no momento da troca (em 30/11 a Vercel recomendava registros próprios do projeto, diferentes do `cname.vercel-dns.com` genérico, que segue aceito).
-- **Fila, nesta ordem:** domínio na Vercel e DNS no Wix · **config de varredura própria para o blog** e upgrade do Next (os dois antes de tirar o `noindex`) · `noindex` fora · Lighthouse mobile e iOS Safari · foto do hero da Home · Lote 3b.
+- **v0.7.3 (30/11, depois da v0.7.2):** Next 16.4.3 → 16.4.6; o alerta de vulnerabilidade saiu e o build passa de primeira. Só `package.json` e `package-lock.json`.
+- **Domínio adicionado ao projeto Vercel em 30/11:** `www.clinicamaya.com` é o endereço principal (Production) e `clinicamaya.com` redireciona para ele com 308. Escolha do Alan: é o padrão da Vercel e o site principal fica no CNAME, que acompanha mudança de IP sem mexer no Wix. O canonical da Fase 5 segue essa escolha. Os dois aparecem como "Invalid Configuration" até a troca no Wix.
+- **Registros para o Wix** (tela de Domains da Vercel, 30/11): A `@` → `216.150.1.1` (no lugar dos três A atuais) e CNAME `www` → `d40c1b6704be57c6.vercel-dns-017.com`. A troca ficou para 01/12: o login do Wix pede confirmação no celular da Dra. Mayara.
+- **Fila, nesta ordem:** DNS no Wix · **config de varredura própria para o blog** (o que falta antes de tirar o `noindex`) · `noindex` fora · Lighthouse mobile e iOS Safari · foto do hero da Home · vulnerabilidades por dentro do `sanity` (22 no `npm audit`) · Lote 3b.
 - **Tarefas extras do Alan, sem prazo:** as mesmas da v1.9 (dinâmica do grafo; limpeza de `Downloads`).
 
 ## Changelog v1.9
@@ -214,7 +217,7 @@ Dependências da Spinhardi: **Supabase (auth e papéis) e `@portabletext/react` 
 
 - [ ] (Cliente + Alan) Time Vercel em Pro com o cartão da clínica (produção comercial exige Pro; 1 assento)
 - [ ] (Codinho → Alan) Remover o campo `robots` temporário de `app/layout.tsx` (comentário no código aponta este item); manter Standard Protection como está
-- [ ] (Alan) Adicionar `clinicamaya.com` e `www` no projeto Vercel
+- [x] (Alan) Adicionar `clinicamaya.com` e `www` no projeto Vercel (30/11; `www` principal, raiz redireciona com 308)
 - [ ] (Alan) No Wix, em Gerenciar registros DNS: trocar os 3 registros A da raiz pelo IP da Vercel e o CNAME de `www` para `cname.vercel-dns.com`. Nameservers continuam no Wix. Não há MX a preservar
 - [ ] (Alan) Confirmar SSL e publicar `main`
 - [ ] (Alan) Adicionar `https://clinicamaya.com` e `https://www.clinicamaya.com` nas CORS origins do Sanity
