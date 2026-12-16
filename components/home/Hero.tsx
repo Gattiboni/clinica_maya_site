@@ -4,16 +4,16 @@ import { Nevoa } from "@/components/ui/Nevoa";
 import { Secao } from "@/components/ui/Secao";
 import { CLINICA } from "@/lib/conteudo/clinica";
 import { MOV } from "@/lib/movimento";
-import clinica1 from "@/public/fotos/clinica-1.jpg";
+import homeMayara from "@/public/fotos/home-mayara.jpg";
 
 /**
  * §Home 1 · Hero. Abaixo de `lg` a coluna de texto centraliza e a foto fica
  * limitada a 28rem de largura.
  *
- * Revisão v2: a foto é a fachada (`clinica-1.jpg`, paisagem). A máscara fica
- * em 4:3 no mobile e 5:4 no desktop, com o arco em cima, para a fachada
- * aparecer inteira (letreiro, entrada e jardim); `object-position` centrado
- * no letreiro. Continua sendo o LCP: visível desde o primeiro frame, sem
+ * A foto é a Dra. Mayara na recepção (`home-mayara.jpg`, retrato 3:4), escolhida
+ * em 16/12. A máscara também é retrato, 4:5 em todas as larguras, com o arco em
+ * cima; o foco vertical em 30% é para a placa, o rosto e as mãos caberem inteiros
+ * (decisão de 16/12). Continua sendo o LCP: visível desde o primeiro frame, sem
  * maskReveal. O grafismo-4 grande ao fundo vem da `CamadaGrafismos` da página,
  * recortado no fim do hero (Revisão v3, lote B).
  *
@@ -69,14 +69,14 @@ export function Hero() {
         </span>
       </Nevoa>
       <div
-        className={`${MOV.mascara} ${MOV.capaRecua} aspect-[4/3] w-full max-w-md justify-self-center rounded-t-[120px] rounded-b-3xl lg:aspect-[5/4] lg:max-h-[calc(100svh-10rem)] lg:max-w-none lg:rounded-t-[180px]`}
+        className={`${MOV.mascara} ${MOV.capaRecua} aspect-[4/5] w-full max-w-md justify-self-center rounded-t-[120px] rounded-b-3xl lg:max-h-[calc(100svh-10rem)] lg:max-w-none lg:rounded-t-[180px]`}
       >
         <Image
-          src={clinica1}
-          alt="Fachada da Clínica Maya"
+          src={homeMayara}
+          alt="Dra. Mayara Brasil na recepção da Clínica Maya"
           priority
           sizes="(min-width: 1024px) 45vw, (min-width: 640px) 28rem, 100vw"
-          className={`${MOV.capaFoto} h-full w-full object-cover object-[40%_50%]`}
+          className={`${MOV.capaFoto} h-full w-full object-cover object-[50%_30%]`}
         />
       </div>
     </Secao>

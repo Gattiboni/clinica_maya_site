@@ -203,6 +203,8 @@ Uma decisão por regra de arquitetura ou contrato. Numeração contínua.
 
 **Alternativas descartadas.** Remover as regras de `proibidos` (a liberação foi pontual; o próximo texto institucional passaria sem ninguém decidir); manter o filtro do Claude contra a decisão da gestora (não é papel do Claude vetar o que quem responde pela conta aprovou; o papel é apontar e registrar); cortar dos artigos os trechos com kg e percentuais (são dado de estudo com fonte, e a gestora liberou); uma varredura única para site e blog (ou trava o blog ou afrouxa o site).
 
+**Exceção registrada (16/12/2026), item (3):** o artigo "Semaglutida genérica e canetas nacionais" (blog de dezembro, aprovado pela gestora) cita preço de caneta: R$ 452 a R$ 498 da primeira caneta nacional e a estimativa da imprensa de R$ 293 a R$ 323 para o genérico. É preço de mercado de medicamento, com fonte e data, não preço da clínica. Publicado como veio por decisão do Alan; a confirmação com a cliente e a gestora foi pedida no mesmo dia. Se elas preferirem tirar, sai só o valor em R$ e fica a regra dos 35%.
+
 ---
 
 ## Decisão 017 — Artigos do blog não são divididos: o artigo longo é ativo de busca e autoridade, não leitura de ponta a ponta

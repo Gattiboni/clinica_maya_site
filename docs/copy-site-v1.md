@@ -1,6 +1,6 @@
-# Copy do site: Clínica Maya · v1.4.3 (Lotes 1, 2, 3a, Revisão v2, pop-ups da Equipe, Revisão v3 e Revisão 4)
+# Copy do site: Clínica Maya · v1.4.4 (Lotes 1, 2, 3a, Revisão v2, pop-ups da Equipe, Revisão v3, Revisão 4 e foto do hero)
 
-**30/11/2026** (v1.4.3: Revisão 4 da gestora (página da Dra. Mayara encurtada, frase de Emagrecimento, grafismo mais leve no celular, ordem das fotos do Espaço); v1.4.2: Revisão v3, lote C (formação da Beatriz, grafismo fora do rodapé e do hover); v1.4.1: Revisão v3, lote B (grafismos só na abertura, Dra. Mayara reescrita, FAQ); v1.4.0: Revisão v3 da gestora, lote A; v1.3.2: pop-up da Talita Porto, a partir do documento dela de 16/10; v1.3.1: pop-ups da Equipe; v1.3: Revisão v2 da gestora e da cliente, seção final deste arquivo, que **prevalece** sobre as seções anteriores onde houver conflito; v1.2: Atendimento on-line, Blog, Contato, 404 e Política de privacidade; v1.1.1: atributos visuais do Lote 2 alinhados ao mock após o relatório do Codinho: grafismos, fundos, fotos e itálicos; v1.1: Equipe, Método, Emagrecimento e Dra. Mayara; v1.0.1: correções após o relatório do Codinho; itálicos, grafismos e fundos de A Clínica alinhados ao mock). Fonte única da copy institucional que vai para os `.tsx` (Decisão 005, item 2). Origem: mock v3.1 aprovado em 29/10 (`Clinica Maya - Site Completo v20261014.html`; páginas desempacotadas em `mock-v3.1-*.html` na raiz, gitignored) e esqueleto v3. O Codinho transcreve **literal**; correção de texto é edição aqui primeiro, depois no código.
+**16/12/2026** (v1.4.4: foto do hero da Home, a Dra. Mayara na recepção; v1.4.3: Revisão 4 da gestora (página da Dra. Mayara encurtada, frase de Emagrecimento, grafismo mais leve no celular, ordem das fotos do Espaço); v1.4.2: Revisão v3, lote C (formação da Beatriz, grafismo fora do rodapé e do hover); v1.4.1: Revisão v3, lote B (grafismos só na abertura, Dra. Mayara reescrita, FAQ); v1.4.0: Revisão v3 da gestora, lote A; v1.3.2: pop-up da Talita Porto, a partir do documento dela de 16/10; v1.3.1: pop-ups da Equipe; v1.3: Revisão v2 da gestora e da cliente, seção final deste arquivo, que **prevalece** sobre as seções anteriores onde houver conflito; v1.2: Atendimento on-line, Blog, Contato, 404 e Política de privacidade; v1.1.1: atributos visuais do Lote 2 alinhados ao mock após o relatório do Codinho: grafismos, fundos, fotos e itálicos; v1.1: Equipe, Método, Emagrecimento e Dra. Mayara; v1.0.1: correções após o relatório do Codinho; itálicos, grafismos e fundos de A Clínica alinhados ao mock). Fonte única da copy institucional que vai para os `.tsx` (Decisão 005, item 2). Origem: mock v3.1 aprovado em 29/10 (`Clinica Maya - Site Completo v20261014.html`; páginas desempacotadas em `mock-v3.1-*.html` na raiz, gitignored) e esqueleto v3. O Codinho transcreve **literal**; correção de texto é edição aqui primeiro, depois no código.
 
 Convenções: `[PENDÊNCIA: ...]` é nota para humanos e **nunca vai para o código**. Itálico marcado com `*palavra*` é ênfase do mock e vai para o código. Links de texto terminam com seta "→" decorativa (`aria-hidden`), como no mock; botões não têm seta. Travessão não existe no site (varredura); use vírgula, dois-pontos ou ponto. Tom feminino para a paciente ("acompanhada"), neutro para a equipe.
 
@@ -842,3 +842,12 @@ Motivo (gestora): o texto anterior dava a impressão de que o acompanhamento é 
 ## Clínica
 
 - **O nosso espaço, ordem das fotos** (print marcado pela gestora, 30/11): a foto da sala com mesa e poltronas (`espaco-5`) vai para a posição grande da esquerda e a da sala com sofá (`espaco-4`) para a pequena da direita. Xícara e fachada não mudam.
+
+---
+
+# Foto do hero da Home (16/12/2026): delta que prevalece sobre as seções acima
+
+Fonte: duas opções da gestora na pasta FOTOS (`home-opcao1`, `home-opcao2`, 07/12); o Alan escolheu a opção 2 em 16/12. Fecha o item 4 da Revisão v3.
+
+- **Hero:** a foto passa a ser a Dra. Mayara sentada ao lado do balcão da recepção, com a placa "Clínica Maya · Esteja bem com você" inteira: `public/fotos/home-mayara.jpg`, alt "Dra. Mayara Brasil na recepção da Clínica Maya". Substitui a fachada (`clinica-1.jpg`) definida na Revisão v2; a fachada continua em A Clínica, no Espaço.
+- **Moldura:** retrato 4:5 em todas as larguras, com o mesmo arco no topo; foco vertical em 30%, para a placa, o rosto e as mãos caberem inteiros.

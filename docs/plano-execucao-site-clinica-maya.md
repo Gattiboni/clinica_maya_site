@@ -1,7 +1,15 @@
 # Plano de execução — site Clínica Maya
 
-**v1.10 · 30/11/2026** (v1.9 a v1.0 anteriores) · checklist executável · repo: `github.com/Gattiboni/clinica_maya_site`
+**v1.11 · 16/12/2026** (v1.10 a v1.0 anteriores) · checklist executável · repo: `github.com/Gattiboni/clinica_maya_site`
 Responsável entre parênteses: (Alan) (Claude) (Codinho) (Amanda) (Cliente). `[x]` = concluído. Este arquivo é o estado do projeto; quem abrir sabe em que pé estamos.
+
+## Changelog v1.11
+
+- **Domínio no ar desde 01/12:** no Wix ficaram um A `@` → `216.150.1.1` e o CNAME `www` → `d40c1b6704be57c6.vercel-dns-017.com`; a Vercel validou os dois e emitiu o certificado. `www.clinicamaya.com` é o endereço principal; `clinicamaya.com` redireciona com 308. O site continua com `noindex`.
+- **v0.7.4 (16/12):** foto da Dra. Mayara na recepção no topo da Home, em moldura de retrato 4:5. Fecha o item 4 da Revisão v3.
+- **Blog com seis artigos:** os três de dezembro (semaglutida genérica, obesidade e IMC, menopausa) publicados em 16/12, com capa. Preço de caneta no artigo da semaglutida entrou como exceção registrada na Decisão 016.
+- **Fila, nesta ordem:** CORS do Sanity para o domínio novo · **config de varredura própria para o blog** · `noindex` fora · Lighthouse mobile (com a foto nova) e iOS Safari · vulnerabilidades por dentro do `sanity` · Lote 3b.
+- **Tarefas extras do Alan, sem prazo:** dinâmica do grafo; limpeza de `Downloads` (inclui `clinica_maya_pdf_tmp` e `clinica_maya_home_opcoes`).
 
 ## Changelog v1.10
 
@@ -218,8 +226,8 @@ Dependências da Spinhardi: **Supabase (auth e papéis) e `@portabletext/react` 
 - [ ] (Cliente + Alan) Time Vercel em Pro com o cartão da clínica (produção comercial exige Pro; 1 assento)
 - [ ] (Codinho → Alan) Remover o campo `robots` temporário de `app/layout.tsx` (comentário no código aponta este item); manter Standard Protection como está
 - [x] (Alan) Adicionar `clinicamaya.com` e `www` no projeto Vercel (30/11; `www` principal, raiz redireciona com 308)
-- [ ] (Alan) No Wix, em Gerenciar registros DNS: trocar os 3 registros A da raiz pelo IP da Vercel e o CNAME de `www` para `cname.vercel-dns.com`. Nameservers continuam no Wix. Não há MX a preservar
-- [ ] (Alan) Confirmar SSL e publicar `main`
+- [x] (Alan) No Wix, em Gerenciar registros DNS: um A `@` → `216.150.1.1` (os três A antigos saíram) e CNAME `www` → `d40c1b6704be57c6.vercel-dns-017.com`. Nameservers continuam no Wix. Não há MX a preservar (01/12)
+- [x] (Alan) Confirmar SSL e publicar `main` (01/12; Vercel validou os dois domínios)
 - [ ] (Alan) Adicionar `https://clinicamaya.com` e `https://www.clinicamaya.com` nas CORS origins do Sanity
 - [ ] (Amanda) Vincular o site às fichas do Google (clínica e Dra.) e ao Instagram
 
@@ -258,5 +266,5 @@ Resolvidas na v0.6.0: avaliações do Google, fotos e registros (menos Dra. Beat
 | Sanity | org "Clínica Maya", projeto `clinica-maya-site`, id `04bzsv4z`, dataset `production`, Studio em `/studio` |
 | Supabase | projeto a criar na conta `clinicamaya.digital@gmail.com` antes do Lote 3; Pro desde o primeiro login real |
 | Contas | Sanity, Supabase e futuros GA4/Search Console: `clinicamaya.digital@gmail.com` · Wix (domínio): `clinicamaya.ac@gmail.com` · Vercel e GitHub: login do Alan |
-| Domínio | `clinicamaya.com`, Wix, renova 22/10/2028, DNS no Wix (A 185.230.63.107 / .186 / .171; CNAME www → cdn3.wixdns.net; sem MX) |
+| Domínio | `clinicamaya.com`, Wix, renova 22/10/2028, DNS no Wix, apontado para a Vercel desde 01/12 (A `@` → 216.150.1.1; CNAME www → d40c1b6704be57c6.vercel-dns-017.com; sem MX). Antes: A 185.230.63.107 / .186 / .171 e CNAME www → cdn3.wixdns.net |
 | Commits | `9bb760a` scaffold v0.1.0 · `2f36dae` noindex temporário · `a6ec2f4` docs plano v1.4 + Decisão 005 · **v0.2.0 em dois commits:** `0cdf846` (só a renomeação staged pelo `git mv`, com a mensagem completa) + `9d65bbe` (todo o resto, título = linha do β); histórico mantido por decisão do Alan (29/10) · v0.3.0: Lote 2 |

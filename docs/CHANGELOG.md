@@ -2,6 +2,37 @@
 
 Formato: versão acima da anterior. Versões antes de v1.0.0 são fundação e desenvolvimento, sem site no ar.
 
+## v0.7.4 — 2026-12-16
+
+### A Dra. Mayara no topo da Home: sai a fachada, entra a médica na recepção, em moldura de retrato
+
+Fecha o item 4 da Revisão v3 (foto principal da Home), adiado desde 19/11. A gestora mandou duas opções em 07/12 e o Alan escolheu a opção 2 em 16/12. No mesmo dia, sem código, entraram no Sanity os três artigos de dezembro, com capa. Copy v1.4.3 → v1.4.4.
+
+### Alterado
+- **`components/home/Hero.tsx`:** a foto passa a ser `public/fotos/home-mayara.jpg` (a Dra. sentada ao lado do balcão da recepção, com a placa "Clínica Maya · Esteja bem com você"), alt "Dra. Mayara Brasil na recepção da Clínica Maya". A máscara passa de paisagem (4:3 no celular, 5:4 no desktop) para **retrato 4:5 em todas as larguras**, com o mesmo arco (120/180 px) e foco em `50% 30%`. `priority`, `sizes`, zoom e classes de movimento iguais; a foto continua sendo o LCP.
+- **`public/fotos/home-mayara.jpg` (novo):** 1600×2134, 254 KB, convertido pelo Claude do HEIF original da gestora (2912×3883). `clinica-1.jpg` fica: segue no Espaço de A Clínica.
+- **Efeito no layout:** no celular o topo da Home cresce cerca de 172 px; no desktop a altura não muda.
+- **Blog (Sanity, fora do repo):** três artigos de dezembro publicados em 16/12, com capa em gravura gerada no Higgsfield a partir da capa de novembro e achatada nas cores da marca (traço `#F7EFDF` sobre `#3F4F4F`, 1920×1080): `semaglutida-generica-o-que-mudou-em-2026` e `obesidade-como-saber-se-tenho-imc-nao-basta` em Emagrecimento, `emagrecer-na-menopausa-por-que-o-corpo-muda` em Saúde da mulher. Mesmas transformações da v0.7.0 ("on-line", "[inserir link]" vira "Fale com a equipe da Clínica Maya" para `/contato#agendar`) e links internos onde o texto cita outro artigo. Agora são seis artigos.
+
+### Validação (β)
+- **Codinho, local:** builds com e sem env, lint, format:check e `test:varredura` verdes; varredura de 141 arquivos e 0 ocorrências. Folga da placa, rosto e mãos até a borda da máscara medida em 360, 375, 768, 1024 e 1440 px (placa 62 a 100 px, rosto 26 a 42 px, mãos 16 a 26 px). Sem rolagem horizontal. Aberturas das outras 10 páginas idênticas à `main` a 375 e 1440 px.
+- **Claude:** diff com só o `Hero.tsx`; capturas finais conferidas nos cinco tamanhos. Blog conferido no domínio: as três páginas com status 200, título certo, os seis artigos na lista e links internos e de agendamento presentes.
+- **Erro do ciclo, do Claude:** a primeira instrução mandou manter a moldura paisagem com foco em 55%, por uma simulação que ignorou o zoom de 1,1 da `.capa-foto` e o raio real do arco. O Codinho parou na trava da instrução (nenhum foco fechava placa e cabeça) e propôs a máscara 4:5, aprovada pelo Alan.
+
+### Pendências reconhecidas
+- **Cabelo da Dra. rente à borda direita** em todas as larguras, por causa do zoom de 1,1; a cabeça aparece inteira. Ajuste só se a cliente apontar.
+- **Primeira tela:** em notebook baixo (1366×768, 1280×720) a foto passa 16 px do fim da tela; no celular (375×812) a primeira tela corta a foto na altura dos olhos e o resto aparece ao rolar.
+- **Preço de caneta no artigo da semaglutida:** exceção à Decisão 016, item (3), registrada no decision log; confirmação pedida à cliente e à gestora.
+- **Frase do artigo da semaglutida** ("com medicina, nutrição, psicologia e os programas organizam") publicada literal; correção sugerida à cliente.
+- **Varredura com env:** agora pega seis artigos; a contagem de 40 ocorrências da v0.7.3 deve subir. A config própria do blog continua sendo o que falta antes de tirar o `noindex`.
+- **Lighthouse mobile:** o LCP agora é uma foto em retrato maior no celular; medir na mesma rodada do Lighthouse que já estava na fila.
+- **22 itens no `npm audit`** por dentro do `sanity` e grafo não atualizado: como na v0.7.3.
+
+### Decisões relacionadas
+- Decisão 016 — exceção de preço registrada no item (3).
+
+---
+
 ## v0.7.3 — 2026-11-30
 
 ### Next 16.4.3 → 16.4.6: o alerta de vulnerabilidade sai e o build volta a passar de primeira
