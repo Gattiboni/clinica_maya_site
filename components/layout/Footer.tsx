@@ -73,6 +73,8 @@ export function Footer() {
             <div className="mt-2 flex gap-3">
               <a
                 href={CLINICA.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="WhatsApp da clínica"
                 title={`WhatsApp ${CLINICA.whatsapp.exibicao}`}
                 className={CLASSES_ICONE}

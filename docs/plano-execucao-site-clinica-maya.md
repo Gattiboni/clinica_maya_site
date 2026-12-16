@@ -8,6 +8,8 @@ Responsável entre parênteses: (Alan) (Claude) (Codinho) (Amanda) (Cliente). `[
 - **Domínio no ar desde 01/12:** no Wix ficaram um A `@` → `216.150.1.1` e o CNAME `www` → `d40c1b6704be57c6.vercel-dns-017.com`; a Vercel validou os dois e emitiu o certificado. `www.clinicamaya.com` é o endereço principal; `clinicamaya.com` redireciona com 308. O site continua com `noindex`.
 - **v0.7.4 (16/12):** foto da Dra. Mayara na recepção no topo da Home, em moldura de retrato 4:5. Fecha o item 4 da Revisão v3.
 - **Blog com seis artigos:** os três de dezembro (semaglutida genérica, obesidade e IMC, menopausa) publicados em 16/12, com capa. Preço de caneta no artigo da semaglutida entrou como exceção registrada na Decisão 016.
+- **v0.7.5 (16/12):** links do rodapé voltam a receber clique (estavam mortos desde a v0.5.0) e o WhatsApp do rodapé abre em nova aba. A cliente pegou em produção.
+- **Próxima rodada de revisão (Alan):** olhar o estado atual do site, revisão para o Google e o logo do footer que não aparece no celular.
 - **Fila, nesta ordem:** CORS do Sanity para o domínio novo · **config de varredura própria para o blog** · `noindex` fora · Lighthouse mobile (com a foto nova) e iOS Safari · vulnerabilidades por dentro do `sanity` · Lote 3b.
 - **Tarefas extras do Alan, sem prazo:** dinâmica do grafo; limpeza de `Downloads` (inclui `clinica_maya_pdf_tmp` e `clinica_maya_home_opcoes`).
 

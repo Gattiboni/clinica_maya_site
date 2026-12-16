@@ -803,7 +803,17 @@ body > main > section:first-of-type + * {
 
 /* Cortina do footer (2.8): o `<main>` é o palco opaco com sombra na borda inferior; o footer
    fica `sticky` no fim da viewport, atrás dele (z negativo, acima só do fundo do body), e
-   aparece quando a última folha sobe. Layout, não movimento: vale em todo navegador. */
+   aparece quando a última folha sobe. Layout, não movimento: vale em todo navegador.
+   Clique: o `<body>` é o stacking context da página (`isolation`). Sem isso o z negativo punha
+   o footer abaixo da caixa do próprio `<body>`, que ficava com todos os cliques: visível, mas
+   com os links mortos (da v0.5.0 à v0.7.4). Com o contexto no `<body>`, a caixa dele é a base
+   e o footer fica acima dela; a ordem entre header, palco e footer não muda. O contexto não
+   pode ir para o `<main>` (z positivo ou `isolation`): prenderia ali a barra de leitura do
+   post (`progresso-leitura`, z do header), que sumiria sob o header. */
+body {
+  isolation: isolate;
+}
+
 body > main {
   position: relative;
   /* O palco avança por trás do header (sticky, transparente no topo): no mobile o footer é

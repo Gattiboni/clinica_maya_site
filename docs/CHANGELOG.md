@@ -2,6 +2,28 @@
 
 Formato: versão acima da anterior. Versões antes de v1.0.0 são fundação e desenvolvimento, sem site no ar.
 
+## v0.7.5 — 2026-12-16
+
+### Rodapé clicável: os seis links do footer voltam a funcionar, e o WhatsApp abre em nova aba
+
+A cliente avisou em produção que os ícones de WhatsApp e Instagram do rodapé não funcionavam. O Claude confirmou no domínio: nenhum dos seis links do footer recebia clique, em nenhuma página. O defeito vinha da cortina do footer, desde a v0.5.0 (`cabb967`, 30/10); só apareceu agora porque ninguém tinha clicado no rodapé.
+
+### Corrigido
+- **`app/globals.css`: `body { isolation: isolate; }`.** Com `z-index: -1` na `.footer-cortina` e sem stacking context próprio no `<body>`, o footer pintava abaixo da caixa do `<body>`, que recebia todos os cliques (`elementFromPoint` devolvia `BODY`). Com o `<body>` como stacking context, a caixa dele vira a base e o footer fica acima dela; a ordem entre header, palco e footer não muda e o z negativo do footer permanece. **TRAP:** o contexto não pode ir para o `<main>` (z positivo ou `isolation`), que era o caminho da instrução: prende ali a barra de progresso de leitura do post, que some sob o header. Achado do Codinho, registrado no comentário da cortina.
+- **`components/layout/Footer.tsx`:** o link do WhatsApp ganha `target="_blank" rel="noopener noreferrer"`, como o do Instagram. Antes abria na mesma aba e tirava a pessoa do site (pedido do Alan). Era o único link externo do site sem nova aba.
+
+### Validação (β)
+- **Codinho, local:** links do footer nas 11 páginas mais a Política, a 375 e 1440 px: 0/144 antes, 144/144 depois. Cliques reais no Chromium, com páginas de teste no lugar dos destinos externos: WhatsApp e Instagram abrem nova aba nos endereços certos e o site fica na mesma URL; os quatro institucionais seguem na mesma aba. Extra: Firefox e WebKit na Home, 12/12 em cada. Aberturas das 11 páginas com 0 pixel de diferença; cortina, header e pop-ups da Equipe iguais. Builds com e sem env, lint, format:check e `test:varredura` verdes; varredura de 141 arquivos e 0 ocorrências.
+- **Claude:** diff com os dois arquivos, conferido; causa confirmada no domínio antes da instrução.
+- **Revisão visual do Alan** no local.
+- **Lição do ciclo:** a revisão da v0.5.0 conferiu a cortina só pelo visual. Link passa a ser conferido por clique, não por captura.
+
+### Pendências reconhecidas
+- **Logo do topo do footer invisível no celular:** a 375×812 o footer tem 971 px, mais que a tela, e preso ao fim dela a parte de cima nunca aparece, nem rolando até o fim. Achado do Codinho, anterior a esta release. Fica para a próxima rodada de revisão (decisão do Alan); pede escolher como o footer se comporta no celular.
+- Demais pendências da v0.7.4 seguem vivas.
+
+---
+
 ## v0.7.4 — 2026-12-16
 
 ### A Dra. Mayara no topo da Home: sai a fachada, entra a médica na recepção, em moldura de retrato
